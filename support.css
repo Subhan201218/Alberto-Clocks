@@ -1,0 +1,171 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&display=swap");
+
+body {
+  background: #fff;
+  color: #171717;
+}
+
+.support-page {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 142px 0 104px;
+}
+
+.support-hero {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.support-eyebrow {
+  margin-bottom: 18px;
+  color: #9a7731;
+  font:
+    700 0.7rem/1.5 "Open Sans",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.2em;
+}
+
+.support-hero h1 {
+  color: #171717;
+  font:
+    400 clamp(2.5rem, 5.5vw, 4.5rem)/1.06 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.045em;
+}
+
+.support-hero h1 span {
+  color: #a88643;
+  font-style: italic;
+}
+
+.support-lead {
+  max-width: 600px;
+  margin: 22px auto 0;
+  color: #696969;
+  font:
+    400 1rem/1.8 "Open Sans",
+    Arial,
+    sans-serif;
+}
+.buttonp {
+  display: flex;
+  justify-content: center;
+}
+.button1 p {
+  color: white;
+  position: relative;
+  top: 10px;
+}
+.button1 {
+  text-align: center;
+  background-color: #171717;
+  height: 75px;
+  width: 400px;
+  border-radius: 2em;
+}
+.support-contact-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #9a7731;
+  font:
+    italic 500 1.35rem/1.4 Georgia,
+    "Times New Roman",
+    serif;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(154, 119, 49, 0.45);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.support-contact-link:hover {
+  color: #171717;
+  border-color: #171717;
+}
+
+.support-contact-link:focus-visible {
+  outline: 2px solid #a88643;
+  outline-offset: 4px;
+}
+.cardrow1 {
+  display: grid;
+  gap: 18px;
+  padding: 0 20px;
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+.card1 {
+  border-radius: 1em;
+  padding: 20px;
+  width: 400px;
+  border: 2px solid #a88643;
+}
+.card1 p {
+  color: #9a7731;
+}
+.card1 h1 {
+  color: black;
+  font:
+    italic 500 1.35rem/1.4 Georgia,
+    "Times New Roman",
+    serif;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+.card1 span {
+  color: gray;
+}
+
+@media (max-width: 1280px) {
+  .cardrow1 {
+    margin-left: 20px;
+    margin-right: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 0 20px;
+  }
+  .card1 {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .support-page {
+    width: calc(100% - 32px);
+    padding: 118px 0 64px;
+  }
+  .cardrow1 {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+  .card1 {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+  .button1 {
+    width: min(100%, 400px);
+  }
+}
+
+@media (max-width: 480px) {
+  .support-page {
+    width: calc(100% - 28px);
+    padding-top: 108px;
+  }
+  .support-lead {
+    font-size: 0.94rem;
+  }
+  .cardrow1 {
+    padding: 0 14px;
+  }
+}

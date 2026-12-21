@@ -1,0 +1,798 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap");
+* {
+  text-decoration: none;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: white;
+  font-family: "Open Sans", sans-serif;
+}
+
+header {
+  position: relative;
+  top: 0;
+  left: 0;
+  padding-right: 25px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100px;
+  background-image: url(images/banner\ 1.jfif);
+}
+
+header ul {
+  gap: 20px;
+  display: flex;
+}
+
+header a {
+  position: relative;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+}
+
+header a:hover {
+  color: #e2c46b;
+}
+
+header a::before {
+  transition: 0.2s ease-in-out;
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  height: 0;
+  width: 0;
+}
+
+header a:hover::before {
+  background-color: #d4af37;
+  height: 2px;
+  width: 100%;
+}
+
+header h1 {
+  z-index: 2;
+  display: flex;
+  left: 15px;
+  top: 0;
+  position: absolute;
+  height: 100px;
+  align-items: center;
+}
+
+header h1 img {
+  max-height: 110px;
+  width: auto;
+}
+
+.sidebar {
+  z-index: 3;
+  position: fixed;
+  left: 24px;
+  top: 110px;
+  width: 220px;
+  background-color: white;
+  border: 2px solid #e6dfd3;
+  border-radius: 20px;
+  padding: 18px 12px;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar-title {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #141414;
+  margin: 0 0 12px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e6dfd3;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  margin-bottom: 6px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 25px;
+  text-decoration: none;
+  color: #5c5852;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.sidebar a i,
+.sidebar .perfect-watch-icon {
+  width: 18px;
+  margin-right: 8px;
+  fill: currentColor;
+}
+
+.sidebar .perfect-watch-icon {
+  display: inline-block;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+.sidebar a:hover {
+  background-color: #faf7f2;
+  border-color: #e6dfd3;
+  color: #141414;
+}
+.start {
+  padding: 50px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 30px;
+  transition: 1s;
+}
+
+.start:not(.all-watches) {
+  width: min(calc(100% - 230px), 1320px);
+  margin-left: max(230px, calc((100% - 1320px + 230px) / 2));
+  padding: 24px 18px 60px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-height: 620px;
+  padding: 16px 16px 22px;
+  overflow: hidden;
+  border-radius: 2em;
+  background: #fff;
+  box-shadow: 0 1px 13px rgba(0, 0, 0, 0.1);
+  transition: 1s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.card .img-wrapper {
+  width: 100%;
+  height: 260px;
+  flex: 0 0 260px;
+  overflow: hidden;
+  border-radius: 1.5em;
+  background: #f5f3ee;
+}
+
+.card .img-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  transition: transform 250ms ease;
+}
+
+.card:hover .img-wrapper img {
+  transform: scale(1.035);
+}
+
+.card .title {
+  margin: 16px 4px 8px;
+  color: #171717;
+  font:
+    600 1.2rem/1.3 "Cinzel",
+    "Cormorant Garamond",
+    serif;
+  letter-spacing: 0.025em;
+  text-align: center;
+}
+
+.card .description {
+  margin: 0 4px 12px;
+  color: #666;
+  font:
+    1.05rem/1.4 "Cormorant Garamond",
+    Georgia,
+    serif;
+  text-align: left;
+}
+
+.card .price {
+  margin: auto 4px 8px;
+  color: #171717;
+  font:
+    600 1.2rem "Cinzel",
+    "Cormorant Garamond",
+    serif;
+  text-align: left;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  color: #ffd43b;
+  margin: 8px 4px 16px;
+}
+
+.rating span {
+  color: #555;
+  font-size: 0.85rem;
+  margin-left: 4px;
+}
+
+.buy-button {
+  --button-width: 140px;
+  --button-height: 42px;
+  --tooltip-height: 34px;
+  --tooltip-width: 120px;
+  --tooltip-gap: 12px;
+  display: block;
+  position: relative;
+  width: var(--button-width);
+  height: var(--button-height);
+  margin: 10px auto 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #171717;
+  color: #fff;
+  font:
+    600 0.85rem Arial,
+    sans-serif;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.buy-button::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--tooltip-gap));
+  width: var(--tooltip-width);
+  height: var(--tooltip-height);
+  transform: translateX(-50%) translateY(6px);
+  border-radius: 4px;
+  background: #555;
+  color: #fff;
+  font-size: 0.82rem;
+  line-height: var(--tooltip-height);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.buy-button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: #555;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+}
+
+.buy-button-wrapper,
+.buy-button-text,
+.buy-button-icon {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.buy-button-wrapper {
+  top: 0;
+}
+.buy-button-text,
+.buy-button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: top 0.35s ease;
+}
+
+.buy-button-text {
+  top: 0;
+}
+.buy-button-icon {
+  top: 100%;
+}
+.buy-button:hover,
+.buy-button:focus-visible {
+  background: #222;
+}
+.buy-button:hover .buy-button-text,
+.buy-button:focus-visible .buy-button-text {
+  top: -100%;
+}
+.buy-button:hover .buy-button-icon,
+.buy-button:focus-visible .buy-button-icon {
+  top: 0;
+}
+.buy-button:hover::before,
+.buy-button:hover::after,
+.buy-button:focus-visible::before,
+.buy-button:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+}
+.buy-button:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
+
+/* Keep every collection page's linked cards consistent with All Watches. */
+.start:not(.all-watches) .card {
+  min-height: 510px;
+  padding: 12px;
+  border: 1px solid #e8e2d8;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #fff 35%, #fbfaf7);
+  box-shadow: 0 6px 20px rgba(32, 26, 16, 0.08);
+  color: #29251d;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.start:not(.all-watches) .card:hover,
+.start:not(.all-watches) .card:focus-visible {
+  z-index: 4;
+  transform: translateY(-5px);
+  border-color: #b89a60;
+  box-shadow: 0 14px 28px rgba(32, 26, 16, 0.14);
+}
+
+.start:not(.all-watches) .card:focus-visible {
+  outline: 3px solid rgba(154, 119, 49, 0.55);
+  outline-offset: 3px;
+}
+
+.start:not(.all-watches) .card .img-wrapper {
+  height: 260px;
+  flex-basis: 260px;
+  padding: 8px;
+  border-radius: 13px;
+  background: #f1eee8;
+}
+
+.start:not(.all-watches) .card .img-wrapper img {
+  object-fit: cover;
+}
+
+.start:not(.all-watches) .card .title {
+  color: #211d16;
+}
+.start:not(.all-watches) .card .description {
+  color: #716b60;
+}
+.start:not(.all-watches) .card .price {
+  color: #806126;
+}
+.start:not(.all-watches) .rating {
+  color: #c39a42;
+}
+.start:not(.all-watches) .rating span {
+  color: #777166;
+}
+
+.start:not(.all-watches) .buy-button {
+  width: calc(100% - 8px);
+  height: 44px;
+  margin: auto 4px 2px;
+  border-radius: 8px;
+  letter-spacing: 0.04em;
+}
+
+.start:not(.all-watches) .buy-button,
+.all-watches .buy-button {
+  background: #dfcfaa;
+  color: #302615;
+  box-shadow: inset 0 0 0 1px rgba(146, 113, 47, 0.3);
+}
+
+.start:not(.all-watches) .buy-button-text,
+.start:not(.all-watches) .buy-button-icon,
+.all-watches .buy-button-text,
+.all-watches .buy-button-icon {
+  color: #302615;
+}
+
+.start:not(.all-watches) .buy-button:hover,
+.start:not(.all-watches) .buy-button:focus-visible,
+.all-watches .buy-button:hover,
+.all-watches .buy-button:focus-visible {
+  background: #c3a45e;
+  color: #302615;
+}
+
+.start:not(.all-watches) .buy-button:hover .buy-button-text,
+.start:not(.all-watches) .buy-button:hover .buy-button-icon,
+.start:not(.all-watches) .buy-button:focus-visible .buy-button-text,
+.start:not(.all-watches) .buy-button:focus-visible .buy-button-icon,
+.all-watches .buy-button:hover .buy-button-text,
+.all-watches .buy-button:hover .buy-button-icon,
+.all-watches .buy-button:focus-visible .buy-button-text,
+.all-watches .buy-button:focus-visible .buy-button-icon {
+  color: #302615;
+}
+@media (max-width: 700px) {
+  .start,
+  .all-watches,
+  .perfect-watches,
+  .start:not(.all-watches) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    left: 0 !important;
+    padding: 16px 12px 40px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  .card,
+  .all-watches .card,
+  .start:not(.all-watches) .card {
+    min-height: 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 10px !important;
+    border-radius: 16px !important;
+  }
+
+  .card .title,
+  .all-watches .card .title {
+    font-size: 0.85rem !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.01em !important;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+}
+
+.collection-title {
+  display: block;
+  margin: 76px 25px 0 260px;
+  color: #171717;
+  font:
+    600 clamp(1.8rem, 3vw, 2.6rem) "Cinzel",
+    "Cormorant Garamond",
+    serif;
+  text-align: center;
+}
+
+.card {
+  overflow: visible;
+}
+.card:hover,
+.card:focus-within {
+  z-index: 4;
+}
+.buy-button::before,
+.buy-button::after {
+  z-index: 5;
+  pointer-events: none;
+}
+.buy-button::before {
+  width: max-content;
+  min-width: var(--tooltip-width, 120px);
+  max-width: calc(100vw - 24px);
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.card .price-note {
+  display: block;
+  margin-top: 4px;
+  color: #777;
+  font:
+    400 0.72rem/1.3 Arial,
+    sans-serif;
+}
+
+.all-watches {
+  width: min(calc(100% - 230px), 1320px);
+  margin-left: max(230px, calc((100% - 1320px + 230px) / 2));
+  gap: 24px;
+  padding: 100px 18px 60px;
+}
+
+.all-watches .card {
+  min-height: 510px;
+  padding: 12px;
+  border: 1px solid #e8e2d8;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #fff 35%, #fbfaf7);
+  box-shadow: 0 6px 20px rgba(32, 26, 16, 0.08);
+  color: #29251d;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.all-watches .card:hover,
+.all-watches .card:focus-visible {
+  z-index: 4;
+  transform: translateY(-5px);
+  border-color: #b89a60;
+  box-shadow: 0 14px 28px rgba(32, 26, 16, 0.14);
+}
+
+.all-watches .card:focus-visible {
+  outline: 3px solid rgba(154, 119, 49, 0.55);
+  outline-offset: 3px;
+}
+
+.all-watches .card .img-wrapper {
+  height: 260px;
+  flex-basis: 260px;
+  padding: 8px;
+  border-radius: 13px;
+  background: #f1eee8;
+}
+
+.all-watches .card .img-wrapper img {
+  object-fit: cover;
+}
+
+.all-watches .card .title {
+  margin: 15px 4px 7px;
+  color: #211d16;
+  font-size: 1.08rem;
+}
+
+.all-watches .card .description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 8px;
+  color: #716b60;
+  font-size: 1rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.all-watches .card .price {
+  margin: 8px 4px 4px;
+  color: #806126;
+}
+
+.all-watches .rating {
+  margin: 5px 4px 12px;
+  color: #c39a42;
+}
+
+.all-watches .rating span {
+  color: #777166;
+}
+
+.all-watches .buy-button {
+  width: calc(100% - 8px);
+  height: 44px;
+  margin: auto 4px 2px;
+  border-radius: 8px;
+  background: #dfcfaa;
+  color: #302615;
+  box-shadow: inset 0 0 0 1px rgba(146, 113, 47, 0.3);
+  letter-spacing: 0.04em;
+}
+
+.all-watches .buy-button-text,
+.all-watches .buy-button-icon {
+  color: #302615;
+}
+
+.all-watches .buy-button:hover,
+.all-watches .buy-button:focus-visible {
+  background: #c3a45e;
+  color: #302615;
+}
+
+.all-watches .buy-button:hover .buy-button-text,
+.all-watches .buy-button:hover .buy-button-icon,
+.all-watches .buy-button:focus-visible .buy-button-text,
+.all-watches .buy-button:focus-visible .buy-button-icon {
+  color: #302615;
+}
+@media (max-width: 768px) {
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    padding: 32px 16px 16px;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    z-index: auto;
+  }
+}
+@media (max-width: 700px) {
+  .collection-title,.perfect-page-title{
+    display: none;
+  }
+  .content-wrapper {
+    margin-left: 25px;
+    margin-bottom: 100px;
+    position: relative;
+    top: 80px;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  nav {
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: auto;
+    padding: 10px 12px;
+  }
+
+  nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    text-align: left;
+  }
+
+  nav ul li {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .start,
+  .all-watches,
+  .perfect-watches,
+  .start:not(.all-watches) {
+    width: 100%;
+    margin-left: 0;
+    padding: 16px 12px 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card,
+  .all-watches .card,
+  .start:not(.all-watches) .card {
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .card .img-wrapper,
+  .all-watches .card .img-wrapper,
+  .start:not(.all-watches) .card .img-wrapper {
+    height: clamp(140px, 40vw, 190px);
+    flex-basis: clamp(140px, 40vw, 190px);
+    padding: 6px;
+  }
+
+  .card .title {
+    font-size: 0.92rem;
+    margin: 10px 2px 6px;
+  }
+
+  .card .description {
+    font-size: 0.82rem;
+    margin: 0 2px 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card .price {
+    font-size: 0.95rem;
+    margin: auto 2px 6px;
+  }
+  .icon{
+    display: none;
+  }
+}
+.perfect-page-title {
+  padding-top: 104px;
+  color: #211d16;
+  font:
+    600 clamp(1.8rem, 3vw, 2.6rem)/1.2 "Cinzel",
+    "Cormorant Garamond",
+    serif;
+  text-align: center;
+}
+
+.perfect-watches {
+  width: min(calc(100% - 230px), 1320px);
+  margin-left: max(230px, calc((100% - 1320px + 230px) / 2));
+  padding: 24px 18px 60px;
+  gap: 24px;
+}
+
+.start.perfect-watches .card {
+  min-height: 430px;
+}
+.icon {
+  cursor: pointer;
+  position: relative;
+  top: 70px;
+  right: 50px;
+  transform: rotate(180deg);
+}
+.icon button {
+  background-color: #b89a60;
+  border: 2px solid #806126;
+  padding: 5px;
+  border-radius: 2em;
+  padding: 15px;
+}
+.icon button:hover {
+  background-color: #c3a45e;
+}
+.hide{
+  display: none;
+}
+.start,
+.start:not(.all-watches) {
+  width: min(calc(100% - 230px), 1320px);
+  margin-left: max(230px, calc((100% - 1320px + 230px) / 2));
+  transition:
+    margin-left 0.5s ease-in-out,
+    width 0.5s ease-in-out;
+}
+.start.grid,
+.start:not(.all-watches).grid {
+  width: min(calc(100% - 40px), 1440px);
+  margin-left: max(20px, calc((100% - 1440px) / 2));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}

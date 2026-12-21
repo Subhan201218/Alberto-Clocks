@@ -1,0 +1,106 @@
+* {
+  text-decoration: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.box2 {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  position: relative;
+  height: 550px;
+  width: 430px;
+  border: 1px thin white;
+  border-radius: 1em;
+  transition: 5ms ease-in-out;
+}
+.box2 h1 {
+  color: #171717;
+  top: 50px;
+  position: relative;
+}
+.box2 p {
+  color: #171717;
+  position: absolute;
+  bottom: 55px;
+  left: 100px;
+}
+.box2 a {
+  color: #9a7731;
+}
+.inputs-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: 5ms;
+}
+.inputs-wrapper input {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  background: transparent;
+  position: relative;
+  border-radius: 2em;
+  padding: 15px;
+  padding-right: 170px;
+}
+input:focus,
+input:active {
+  background: transparent;
+  background-color: transparent;
+  border: 2px solid gray;
+  outline: #171717;
+  box-shadow: none;
+}
+
+input::placeholder {
+  color: gray;
+}
+.inputs-wrapper #i {
+  position: absolute;
+  right: 15px;
+  top: 80px;
+}
+.inputs-wrapper #t {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+.inputs-wrapper #checkbox {
+  position: absolute;
+  bottom: -29px;
+  left: 115px;
+}
+.inputs-wrapper .p {
+  position: absolute;
+  left: 15px;
+  bottom: -30px;
+}
+.inputs-wrapper a p {
+  color: #9a7731;
+  position: absolute;
+  left: 240px;
+  bottom: -30px;
+}
+.inputs-wrapper button {
+  position: absolute;
+  bottom: -75px;
+  padding: 15px 170px;
+  border-radius: 2em;
+  background-color: #171717;
+  color: white;
+  border: transparent;
+}

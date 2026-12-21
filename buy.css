@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap");
+:root {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: #171717;
+  background: #f7f5f0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+.buy-header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(20px, 6vw, 88px);
+  background: linear-gradient(105deg, #0b0b0b 0%, #1c1911 55%, #0b0b0b 100%);
+  color: #fff;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+}
+.brand {
+  font:
+    600 1.3rem "Cinzel",
+    Georgia,
+    serif;
+  text-decoration: none;
+}
+.brand span {
+  color: #d4af37;
+}
+.back-link {
+  color: #eee;
+  font-size: 1rem;
+}
+.back-link:hover {
+  color: #e2c46b;
+}
+.product-page {
+  width: min(1120px, calc(100% - 40px));
+  margin: 56px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: start;
+}
+.product-photo {
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e9e4d8;
+}
+.product-photo img {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+}
+.product-info {
+  padding: 8px 0;
+}
+.eyebrow {
+  color: #9a7a22;
+  letter-spacing: 0.16em;
+  font:
+    600 0.78rem Arial,
+    sans-serif;
+}
+.product-info h1 {
+  margin: 12px 0;
+  font:
+    600 clamp(2rem, 4vw, 3rem) "Cinzel",
+    Georgia,
+    serif;
+  line-height: 1.15;
+}
+.rating {
+  color: #bd941e;
+  font:
+    1.15rem Arial,
+    sans-serif;
+}
+.rating-number {
+  color: #666;
+  font-size: 0.82rem;
+  margin-left: 6px;
+}
+.price {
+  margin: 24px 0 12px;
+  font:
+    600 2rem "Cinzel",
+    Georgia,
+    serif;
+}
+.description {
+  color: #555;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+.order-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+.order-form label {
+  margin-top: 6px;
+  font:
+    600 0.92rem Arial,
+    sans-serif;
+}
+.order-form input,
+.order-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cfc9bc;
+  border-radius: 3px;
+  background: #fff;
+  font:
+    1rem Arial,
+    sans-serif;
+}
+.order-form button {
+  margin-top: 12px;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 3px;
+  background: #171717;
+  color: #fff;
+  cursor: pointer;
+  font:
+    600 0.9rem Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.order-form button:hover {
+  background: #9a7a22;
+}
+.checkout-note {
+  color: #777;
+  font:
+    0.82rem/1.5 Arial,
+    sans-serif;
+}
+@media (max-width: 760px) {
+  .product-page {
+    grid-template-columns: 1fr;
+    margin: 28px auto;
+  }
+  .product-photo {
+    min-height: 320px;
+  }
+  .buy-header {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .buy-header { flex-wrap: wrap; gap: 10px 18px; padding: 14px 18px; }
+  .product-page { width: calc(100% - 28px); margin: 22px auto; gap: 22px; }
+  .product-photo { min-height: 260px; padding: 14px; }
+  .product-photo img { max-height: 55svh; }
+  .product-info h1 { overflow-wrap: anywhere; }
+}
+
+.price-context { display:block; margin-top:4px; color:#777; font: .88rem Arial, sans-serif; }
+
